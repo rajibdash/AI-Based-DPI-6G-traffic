@@ -18,10 +18,11 @@ detecting irregular transactional cadence and protocol anomalies etc.
 
 ## 3. Security challenges and need for AI-Based DPI
 
-By 2030, 6G networks offer more “programmable” RAN features, made possible by technologies such as the Software-Defined Networking (SDN) 
-and Network Function Virtualization (NFV), AI- Native RAN the risks they present are also becoming more sophisticated. Today, traditional 
-security approaches do not work as well in the face of 6G complexity, speed and dynamism. Cyber attackers are now using AI as a weapon 
-to carry out advanced attacks in different layers and domains, so network security solutions must be equally intelligent and flexible. 
+By 2030, 6G networks offer more “programmable” RAN features, made possible by technologies such as the Software-Defined Networking (SDN),
+Network Function Virtualization (NFV) and AI-Native RAN the risks they present are also becoming more sophisticated. Today, traditional 
+security shield approaches do not work as well in the face of 6G complexity, speed and dynamism. Cyber attackers are now using AI/agents 
+as a weapon to carry out advanced attacks in different layers and domains, so network security solutions must be equally intelligent, scalable
+and flexible. 
 
 Current DPI feature, by analyzing packet headers and payloads deeply, plays an important role in encrypted traffic inspection, detection 
 and enforcement of static security rules and optimizing network performance. 
