@@ -41,8 +41,8 @@ accurate analysis of encrypted traffic i.e., deliver fine-grained traffic analys
 and obfuscated traffic. Next gen DPI featuring with **ETI (Encrypted Traffic Intelligence)** enables us to mitigate _the loss of traffic 
 visibility_ that is common with traditional DPI methodologies.
 
-So, in deep level understanding is required how ML and DL techniques combined with the behavioral and statistical/heuristic analysis is needed 
-with next gen DPI engines. 
+So, a deep level understanding is required _how ML and DL techniques combined with the behavioral and statistical/heuristic analysis is needed 
+with next gen DPI engines._ 
 
 ## 3. Architecture and Layout
 
