@@ -29,9 +29,9 @@ and enforcement of static security rules and optimizing network performance.
 
 But the adversaries increasingly weaponize AI to launch automated, polymorphic and zero-day attacks. Conventional DPI approach inspects 
 packet headers and payloads using baseline static security rules, which fails in 6G and raises huge concern due to increase in n/w traffic: 
-(1) Excessive computational overhead at Tbps line rates, 
-(2) Slow manual rule updates in dynamic topologies, and 
-(3) Inability to inspect E2E encrypted payloads (e.g., TLS 1.3) under high load without compromising user privacy.
+* (1) Excessive computational overhead at Tbps line rates, 
+* (2) Slow manual rule updates in dynamic topologies, and 
+* (3) Inability to inspect E2E encrypted payloads (e.g., TLS 1.3) under high load without compromising user privacy.
 
 DPI with AI overcomes these limitations, using machine learning, deep learning methodologies and other techniques to improve accuracy, visibility, 
 cut costs and increase adaptability.
