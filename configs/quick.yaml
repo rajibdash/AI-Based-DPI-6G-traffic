@@ -1,0 +1,5 @@
+# Smoke-test settings: checks that everything runs, not how well it detects.
+seed: 7
+data: {n_flows: 1500, hard_fraction: 0.12, holdout_class: c2_beacon}
+train: {epochs: 2, batch_size: 128, lr: 0.002, target_fpr: 0.02}
+federated: {clients: 3, rounds: 2, local_epochs: 1, alpha: 0.5}

@@ -1,0 +1,16 @@
+# Settings behind the measured results in the README.
+seed: 7
+data:
+  n_flows: 12000
+  hard_fraction: 0.12      # malicious flows that imitate a benign profile, and vice versa
+  holdout_class: c2_beacon # never seen in training; used for the zero-day test
+train:
+  epochs: 8
+  batch_size: 256
+  lr: 0.002
+  target_fpr: 0.02         # alert threshold is set on validation data for this FPR
+federated:
+  clients: 5
+  rounds: 8
+  local_epochs: 1
+  alpha: 0.5               # Dirichlet concentration; smaller = less similar clients
