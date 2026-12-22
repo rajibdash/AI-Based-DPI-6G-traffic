@@ -15,7 +15,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}-${{ github.event_name }}
-  cancel-in-progress: true
+  # A run on main always finishes, so quick follow-up edits cannot stop a publish
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -85,10 +86,22 @@ jobs:
           run train --config /configs/quick.yaml
           run inspect --demo 100 --all > verdicts.jsonl
           test "$(wc -l < verdicts.jsonl)" -eq 100
-      - name: Publish to ghcr.io
+      - name: Sign in to ghcr.io
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker push --all-tags "$IMAGE"
+          if ! echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin 2> login.log; then
+            echo "::error title=ghcr.io sign-in failed::$(tail -n 3 login.log | tr '\n' ' ')"
+            exit 1
+          fi
+      - name: Publish to ghcr.io
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          for attempt in 1 2 3; do
+            if docker push --all-tags "$IMAGE" 2> push.log; then exit 0; fi
+            cat push.log
+            sleep $((attempt * 10))
+          done
+          echo "::error title=ghcr.io upload failed::$(tail -n 3 push.log | tr '\n' ' ')"
+          exit 1
