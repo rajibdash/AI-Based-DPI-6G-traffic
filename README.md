@@ -1,16 +1,5 @@
 <h1 align="center">AI based Deep Packet Inspection 6G-DPI</h1>
 
-**Quick links**
-
-| | |
-|---|---|
-| **Read** | [Overview](#1-overview) · [Technology stack](#2-technology-stack--tooling) · [Security challenges](#3-security-challenges-and-need-for-ai-based-dpi) · [Architecture](#3-architecture-and-layout) · [Repository layout](#4-source-code-repository) · [Results and plots](#5-simulation-result-and-plottings) · [Evaluations](#6-evaluations) · [Disclaimer](#7-disclaimer) · [License](#8-license-and-copyright) |
-| **Get started** | [Install](#41-install) · [Use](#42-use) · [Enforce through SDN](#43-enforce-through-sdn) · [Default config](configs/default.yaml) · [Quick config](configs/quick.yaml) · [Requirements](requirements.txt) · [pyproject.toml](pyproject.toml) |
-| **Source code** | [Package](src/dpi6g) · [Data](src/dpi6g/data) · [Features](src/dpi6g/features) · [Models](src/dpi6g/models) · [Training](src/dpi6g/training) · [SDN](src/dpi6g/sdn) · [Evaluation](src/dpi6g/evaluation) · [Plotting](src/dpi6g/viz) · [Engine](src/dpi6g/engine.py) · [Explainability](src/dpi6g/explain.py) · [Command line](src/dpi6g/cli.py) |
-| **Results** | [Measured results](#51-measured-by-this-repository) · [Paper-reported results](#52-reported-by-the-paper) · [Benchmark data](results/benchmark.json) · [Measured charts](docs/figures/measured) · [Redrawn paper charts](docs/figures/reported) · [Original paper figures](docs/figures/paper) |
-| **Tests, CI and deployment** | [Tests](tests) · [CI workflow](.github/workflows/ci.yml) · [CI runs](https://github.com/rajibdash/AI-Based-DPI-6G-traffic/actions/workflows/ci.yml) · [Dockerfile](deploy/Dockerfile) · [Mininet topology](deploy/mininet_topology.py) |
-| **Project** | [GitHub repository](https://github.com/rajibdash/AI-Based-DPI-6G-traffic) · [Issues](https://github.com/rajibdash/AI-Based-DPI-6G-traffic/issues) · [Source paper](https://doi.org/10.30574/wjarr.2024.22.1.1030) · [MIT License](LICENSE) |
-
 AI-Powered Deep Packet Inspection for secure and efficient network traffic analysis using ML and DL in 6G programmable networks. 
 Also, detects suspicious packets in real time e.g., unauthorized AI-Agent traffic, IIoT devices operating over cellular links by 
 detecting irregular transactional cadence and protocol anomalies etc.
