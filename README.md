@@ -27,10 +27,6 @@ detecting irregular transactional cadence and protocol anomalies etc.
 packet sizes, timing, direction, TCP flags and ports, so it also works on TLS 1.3 and QUIC traffic. Alerts come with the
 features that caused them, and can be turned into rate-limit or drop rules for an SDN controller.
 
-The design follows the framework in S. K. Nadendla, *AI-powered deep packet inspection for secure and efficient traffic
-analysis in 6G programmable networks*, WJARR 22(01), 2024 ([doi:10.30574/wjarr.2024.22.1.1030](https://doi.org/10.30574/wjarr.2024.22.1.1030)),
-called "the paper" below.
-
 | Stage in the paper | What this repository provides |
 |---|---|
 | Data collection and preprocessing | Synthetic traffic generator, pcap reader, bounded flow table |
