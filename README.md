@@ -1,5 +1,18 @@
 <h1 align="center">AI based Deep Packet Inspection 6G-DPI</h1>
 
+<p align="center">
+  <a href="https://github.com/rajibdash/AI-Based-DPI-6G-traffic/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rajibdash/AI-Based-DPI-6G-traffic/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://www.python.org/"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&amp;logoColor=white"></a>
+  <a href="https://pytorch.org/"><img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.2+-EE4C2C?logo=pytorch&amp;logoColor=white"></a>
+  <a href="https://scikit-learn.org/"><img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-1.4+-F7931E?logo=scikitlearn&amp;logoColor=white"></a>
+  <a href="https://numpy.org/"><img alt="NumPy" src="https://img.shields.io/badge/NumPy-1.26+-013243?logo=numpy&amp;logoColor=white"></a>
+  <a href="https://matplotlib.org/"><img alt="Matplotlib" src="https://img.shields.io/badge/Matplotlib-3.8+-11557C"></a>
+  <a href="https://scapy.net/"><img alt="Scapy" src="https://img.shields.io/badge/Scapy-2.5+-2C5BB4"></a>
+  <a href="https://opennetworking.org/onos/"><img alt="ONOS" src="https://img.shields.io/badge/SDN-ONOS-5A2D81"></a>
+  <a href="https://mininet.org/"><img alt="Mininet" src="https://img.shields.io/badge/Emulation-Mininet-4B8BBE"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-green"></a>
+</p>
+
 AI-Powered Deep Packet Inspection for secure and efficient network traffic analysis using ML and DL in 6G programmable networks. 
 Also, detects suspicious packets in real time e.g., unauthorized AI-Agent traffic, IIoT devices operating over cellular links by 
 detecting irregular transactional cadence and protocol anomalies etc.
