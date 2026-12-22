@@ -63,3 +63,32 @@ jobs:
             dist/
             out/
           retention-days: 14
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: test
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/dpi6g   # the owner name must be lower case
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image
+        run: |
+          docker build -f deploy/Dockerfile -t "$IMAGE:latest" -t "$IMAGE:sha-${GITHUB_SHA::12}" .
+          docker image ls "$IMAGE"
+      - name: Train and inspect inside the container, without network access
+        run: |
+          run() { docker run --rm --network none -v dpi-data:/data -v "$PWD/configs:/configs:ro" "$IMAGE:latest" "$@"; }
+          run train --config /configs/quick.yaml
+          run inspect --demo 100 --all > verdicts.jsonl
+          test "$(wc -l < verdicts.jsonl)" -eq 100
+      - name: Publish to ghcr.io
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push --all-tags "$IMAGE"
