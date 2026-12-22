@@ -18,14 +18,14 @@ AI-powered deep packet inspection (DPI) for secure and efficient traffic analysi
 learning (ML) and deep learning (DL). It flags suspicious traffic such as unauthorized AI agents, or IIoT devices on cellular
 links whose transaction timing or protocol behaviour is irregular.
 
-> **Status:** research prototype. All results below were measured on **synthetic traffic**, not on a 6G network.
+> **Status:** A research prototype. All results below were measured on **synthetic traffic**, not on a 6G network traffic data.
 
 ## 1. Overview
 
-`dpi6g` is a Python package and command-line tool that classifies network flows as benign or malicious **without reading
-payloads**. It uses packet sizes, timing, direction, TCP flags and ports, so it also works on TLS 1.3 and QUIC traffic.
+Here, the `dpi6g` is a Python package and command line tool that classifies network flows as benign or malicious **without reading
+payloads**. It uses in this repo packet sizes, timing, direction, TCP flags and ports, so it also works on TLS 1.3 and QUIC traffic.
 
-### 1.1 The idea in plain words
+### 1.1 The idea in plain texts.
 
 Most network traffic is now encrypted, so a security tool can no longer look inside a packet to see what it carries. But
 encryption does not hide *behaviour*: how large the packets are, how often they are sent, and who does most of the talking.
@@ -37,7 +37,7 @@ malicious patterns look like, and flags the flows that match the malicious ones.
 A **flow** is one conversation between two endpoints: all packets, in both directions, that share the same addresses, ports
 and protocol. Every decision in this project is made per flow, not per packet.
 
-### 1.2 What happens when you run it
+### 1.2 What happens when you run it?
 
 1. **Train.** `dpi6g train` generates labelled example traffic, teaches a neural network to tell the classes apart, and saves
    the result as a model file.
@@ -457,8 +457,8 @@ The [CI workflow](.github/workflows/ci.yml) runs on every push to `main`, on pul
 
 ## 11. Disclaimer
 
-This is research and teaching code, not a security product, and its results do not predict performance on a real network.
-Inspecting traffic can be restricted by law, even when only metadata is used: run it only on networks you own or are
+This is research purpose code, not claiming as a security product, and it's results do not predict performance on a real network.
+Inspecting network traffic can be restricted by law, even when only metadata is used: run it only on networks you own or are only
 authorised to monitor. Start in dry-run mode, because a false positive with enforcement enabled interrupts legitimate traffic.
 
 ## 12. License
