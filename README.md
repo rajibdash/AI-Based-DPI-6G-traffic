@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/rajibdash/AI-Based-DPI-6G-traffic/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rajibdash/AI-Based-DPI-6G-traffic/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/rajibdash/AI-Based-DPI-6G-traffic/pkgs/container/dpi6g"><img alt="Docker image" src="https://img.shields.io/badge/Docker-ghcr.io-2496ED?logo=docker&amp;logoColor=white"></a>
   <a href="https://www.python.org/"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&amp;logoColor=white"></a>
   <a href="https://pytorch.org/"><img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.2+-EE4C2C?logo=pytorch&amp;logoColor=white"></a>
   <a href="https://scikit-learn.org/"><img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-1.4+-F7931E?logo=scikitlearn&amp;logoColor=white"></a>
@@ -179,6 +180,15 @@ cd AI-Based-DPI-6G-traffic
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest
+```
+
+Or use the published [Docker image](https://github.com/rajibdash/AI-Based-DPI-6G-traffic/pkgs/container/dpi6g) (CPU only).
+Models are kept in the `dpi-data` volume:
+
+```bash
+docker pull ghcr.io/rajibdash/dpi6g:latest
+docker run --rm -v dpi-data:/data ghcr.io/rajibdash/dpi6g train
+docker run --rm -v dpi-data:/data ghcr.io/rajibdash/dpi6g inspect --demo 200
 ```
 
 ### 4.2 Use
