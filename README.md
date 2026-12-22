@@ -358,8 +358,3 @@ enabled interrupts legitimate traffic.
 ## 8. License and Copyright
 
 Code: [MIT License](LICENSE), Copyright (c) 2026 Rajib Kumar Dash. Author: Rajib Dash.
-
-Figures 1-13 in [docs/figures/paper](docs/figures/paper), and the tables marked "Paper", are from S. K. Nadendla, *World Journal of
-Advanced Research and Reviews*, 2024, 22(01), 2054-2071, [doi:10.30574/wjarr.2024.22.1.1030](https://doi.org/10.30574/wjarr.2024.22.1.1030),
-under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Figures were extracted unchanged; the charts in
-[docs/figures/reported](docs/figures/reported) are redrawn from the paper's tables.
