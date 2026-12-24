@@ -18,6 +18,9 @@ AI-powered deep packet inspection (DPI) for secure and efficient traffic analysi
 learning (ML) and deep learning (DL). It flags suspicious traffic such as unauthorized AI agents, or IIoT devices on cellular
 links whose transaction timing or protocol behaviour is irregular.
 
+> Taming new age cryptography with DPI and AI/ML-based encrypted traffic intelligence.
+> TLS 1.3, ESNI, ECH and QUIC
+
 > **Status:** A research prototype. All results below were measured on **synthetic traffic**, not on a 6G network traffic data.
 
 ## 1. Overview
