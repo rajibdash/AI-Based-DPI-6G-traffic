@@ -85,7 +85,7 @@ The models learn ten kinds of traffic. These are the patterns the synthetic gene
 | `ai_agent` | Malicious | Unauthorized AI agent calling an API | Machine-paced exchanges of medium-sized packets |
 | `iiot_anomaly` | Malicious | Compromised industrial device | Correct ports, but irregular timing and sizes |
 
-## 2. Why AI-Based DPI for 6G
+## 2. Why need AI-Based DPI for 6G?
 
 6G networks are expected around 2030, with more programmable features built on Software-Defined Networking (SDN), Network
 Function Virtualization (NFV) and AI-native RAN. The same flexibility widens the attack surface, and attackers already use
@@ -102,7 +102,7 @@ and statistical analysis, recover visibility from traffic patterns instead of pa
 
 ## 3. Architecture
 
-### 3.1 Where it fits in the network
+### 3.1 Where it fits in the network?
 
 ```mermaid
 flowchart TB
@@ -151,7 +151,7 @@ flowchart LR
     D --> O
 ```
 
-| Step | What happens | Code |
+| Step | What happens? | Code |
 |---|---|---|
 | 1. Group packets | Packets are collected into flows. A flow is ready after 32 packets, when the connection closes, or after 15 idle seconds. | [flow.py](src/dpi6g/data/flow.py) |
 | 2. Extract features | Each flow becomes numbers: a packet-by-packet sequence, and 25 summary statistics such as average size and timing regularity. | [extraction.py](src/dpi6g/features/extraction.py) |
@@ -189,7 +189,7 @@ moments. The model names irregular timing (`cadence_regularity`) as the stronges
 
 Different models look at a flow in different ways, which is why the project compares several:
 
-| Model | How it looks at a flow | Learns from |
+| Model | How it looks at a flow? | Learns from |
 |---|---|---|
 | DNN | Summary statistics only | Labelled benign and malicious flows |
 | CNN | Short patterns across neighbouring packets, plus statistics | Labelled flows |
@@ -202,10 +202,10 @@ Different models look at a flow in different ways, which is why the project comp
 | Random forest | Many decision trees voting on the statistics | Labelled flows |
 | Signature rules | Three hand-written rules for floods, scans and large uploads | Nothing; the rules are fixed |
 
-**Federated learning** is also simulated: five separate networks each train on their own traffic and share only model weights,
+The **Federated learning** is also simulated: five separate networks each train on their own traffic and share only model weights,
 never the traffic itself.
 
-### 3.5 Development workflow
+### 3.5 A Development workflow
 
 ```mermaid
 flowchart LR
