@@ -28,17 +28,17 @@ links whose transaction timing or protocol behaviour is irregular.
 Here, the `dpi6g` is a Python package and command line tool that classifies network flows as benign or malicious **without reading
 payloads**. It uses in this repo packet sizes, timing, direction, TCP flags and ports, so it also works on TLS 1.3 and QUIC traffic.
 
-### 1.1 The idea in plain texts.
+### 1.1 What the idea is in plain texts?
 
-Most network traffic is now encrypted, so a security tool can no longer look inside a packet to see what it carries. But
-encryption does not hide *behaviour*: how large the packets are, how often they are sent, and who does most of the talking.
+Most network users traffic is now encrypted, so a security tool can no longer look inside a packet to see what it carries. But the
+encryption does not hide *behaviour*: how large the packets are in size, how often they are sent, and who does most of the talking.
 
-It is like watching sealed envelopes at a post office. You cannot read the letters, but a sender who posts one thin envelope
-every morning looks very different from one who suddenly posts three hundred at midnight. `dpi6g` learns what normal and
+It is like watching _sealed envelopes_ at a post office. You cannot read inside the letters, but a sender who posts one thin envelope
+every morning looks very different from one who suddenly posts three hundred at midnight. The `dpi6g` learns what normal and what
 malicious patterns look like, and flags the flows that match the malicious ones.
 
-A **flow** is one conversation between two endpoints: all packets, in both directions, that share the same addresses, ports
-and protocol. Every decision in this project is made per flow, not per packet.
+A **flow** is one conversation between two endpoints : all packets, in both directions, that share the same addresses, ports
+and protocol. Every decision in this project is made or staged per traffic flow, not per packet.
 
 ### 1.2 What happens when you run it?
 
